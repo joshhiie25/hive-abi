@@ -28,7 +28,7 @@ interface IHiveService {
 
     int getApiVersion();
 
-    // Catalog: company -> system -> cell.
+    // Catalog: company -> system -> cell. Lists every system of the last verified index; one is playable only when an installed cell serves it (see listCells).
     List<SystemInfo> listSystems();
     List<CellInfo> listCells();
 
