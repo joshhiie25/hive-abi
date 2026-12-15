@@ -6,7 +6,7 @@ Es el primer entregable del proyecto: todo lo demás depende de él.
 ## Contenido (borrador v1)
 
 - `include/hive_abi.h`: cabecera C. Un solo símbolo exportado, `hive_cell_entry()`, que devuelve la tabla `hive_cell_api`. Video por software o por superficie, audio estéreo int16, mando genérico, estados por ruta, ROM por descriptor de archivo.
-- `aidl/com/hive/abi/`: interfaz AIDL Comb -> Hive (`IHiveService` v3: catálogo, `checkUpdates`, `installCell`, `rollbackCell` con códigos de resultado; parcelables `CellInfo` y `SystemInfo`). Ver "Lanzar un juego" abajo.
+- `aidl/com/hive/abi/`: interfaz AIDL Comb -> Hive (`IHiveService` v5: catálogo, `checkUpdates`, `installCell` (una versión concreta o la estable), `activateVersion` (cambiar a otra ya instalada, sin rechazar nada), `rollbackCell`, opciones por cell, con códigos de resultado; parcelables `CellInfo` y `SystemInfo`). Ver "Lanzar un juego" abajo.
 - `manifest/`: esquemas JSON del manifest de cada cell y del `index.json`. Solo `index.json` se firma (`index.json.sig`, ed25519); el índice fija el hash de cada manifest y cada manifest el de su librería.
 - `examples/`: manifest e índice de ejemplo, con hashes de relleno.
 - `tests/check.py`: valida ejemplos contra los esquemas, referencias cruzadas, que la cabecera parsea y que el orden de `hive_cell_api` no cambia sin subir la versión.

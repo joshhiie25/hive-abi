@@ -15,7 +15,7 @@ import com.hive.abi.SystemInfo;
  * from a background thread. shortcut: no progress events yet; add an IHiveCallback when the UI needs them.
  */
 interface IHiveService {
-    const int API_VERSION = 4;
+    const int API_VERSION = 5;
 
     // Result codes of checkUpdates / installCell / rollbackCell.
     const int OK = 0;
@@ -37,6 +37,12 @@ interface IHiveService {
 
     /** Downloads, verifies and activates [version] of a cell (null = the stable channel). */
     int installCell(String id, @nullable String version);
+
+    /**
+     * Makes an already installed [version] the active one, without rejecting or deleting anything: the one left stays installed
+     * and can be activated again. ERR_UNSUPPORTED if that version is not installed (install it first with installCell).
+     */
+    int activateVersion(String id, String version);
 
     /** Marks the active version bad and goes back to the previous good one. */
     int rollbackCell(String id);
