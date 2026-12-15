@@ -71,3 +71,7 @@ Miembro opcional añadido al final (léelo solo si `struct_size` lo cubre): pasa
 
 ## `hive_content.path`
 Hive la rellena cuando el juego es un archivo con ruta (`file:`), no cuando viene de un `content:` URI ni de un `.zip`. Una cell de discos (PlayStation) la necesita para encontrar los archivos que un `.cue` nombra; si es NULL puede resolver el descriptor con `/proc/self/fd/<fd>`.
+
+## Licencia
+
+MIT (`LICENSE`). El contrato es permisivo a propósito: cualquiera puede escribir una cell o un cliente de Hive sin quedar atado a la GPL.
