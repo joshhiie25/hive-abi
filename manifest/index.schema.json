@@ -48,6 +48,7 @@
         "properties": {
           "id": { "$ref": "#/$defs/id" },
           "name": { "type": "string", "minLength": 1, "description": "Display name, so cells that are not installed can be listed." },
+          "systems": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" }, "description": "The systems the stable version plays (its manifest's systems), so a frontend can pick a cell for a console before installing any." },
           "channels": {
             "type": "object",
             "additionalProperties": false,
